@@ -1,0 +1,37 @@
+# Build output
+target/
+out/
+build/
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs and local runtime files
+*.log
+logs/
+*.pid
+*.hprof
+
+# IDEs
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment and local overrides
+.env
+.env.*
+application-local.yml
+application-local.yaml
+
+# Redis / container scratch data
+dump.rdb
+appendonly.aof
+appendonlydir/
+data/

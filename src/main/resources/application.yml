@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: d-flashsale
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2s
+  datasource:
+    url: jdbc:h2:mem:flashsale;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+flashsale:
+  reservation-ttl: 5m
+  demo:
+    enabled: true
+    sale-id: demo-sale
+    sku-id: sku-demo-001
+    title: Demo Flash Sale Item
+    price-cents: 1999
+    original-price-cents: 9999
+    stock-quantity: 100
+  workers:
+    timeout:
+      enabled: true
+      fixed-delay-ms: 500
+      batch-size: 100
+    persistence:
+      enabled: true
+      fixed-delay-ms: 1000
+      batch-size: 100
